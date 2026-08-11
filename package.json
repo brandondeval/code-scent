@@ -1,0 +1,39 @@
+{
+  "name": "code-scent",
+  "version": "0.1.0",
+  "description": "A fast CLI that detects Martin Fowler-inspired code smells in JavaScript and TypeScript.",
+  "type": "module",
+  "bin": {
+    "code-scent": "./bin/code-scent.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./config": "./src/config.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node ./bin/code-scent.js ./src ./bin --fail-on error",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "keywords": [
+    "code-smell",
+    "static-analysis",
+    "refactoring",
+    "cli",
+    "typescript",
+    "javascript"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.28.0"
+  }
+}
