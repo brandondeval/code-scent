@@ -1,6 +1,6 @@
 # code-scent
 
-`code-scent` is a Node CLI for finding code smells in JavaScript and TypeScript. It feels like a test runner: point it at source paths, get file-and-line diagnostics, use the exit code in CI, or keep it running in watch mode.
+`code-scent` is a Node CLI dev-tool for finding code smells in JavaScript and TypeScript. It feels like a test runner: point it at source paths, get file-and-line diagnostics, use the exit code in CI, or keep it running in watch mode.
 
 The smell names and design intent follow Martin Fowler’s *Refactoring: Improving the Design of Existing Code, Second Edition*. Descriptions in this project are original paraphrases; the book remains the authoritative explanation. Fowler also maintains the official [Refactoring catalog](https://refactoring.com/catalog/).
 
