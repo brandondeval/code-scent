@@ -2,6 +2,14 @@
   "name": "code-scent",
   "version": "0.1.0",
   "description": "A fast CLI that detects Martin Fowler-inspired code smells in JavaScript and TypeScript.",
+  "homepage": "https://github.com/brandondeval/code-scent#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brandondeval/code-scent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/brandondeval/code-scent/issues"
+  },
   "type": "module",
   "bin": {
     "code-scent": "./bin/code-scent.js"
@@ -13,13 +21,16 @@
   "files": [
     "bin",
     "src",
+    "public",
+    "code-scent.config.example.js",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
     "check": "node ./bin/code-scent.js ./src ./bin --fail-on error",
     "test": "node --test",
-    "test:watch": "node --test --watch"
+    "test:watch": "node --test --watch",
+    "prepublishOnly": "npm test && npm run check"
   },
   "keywords": [
     "code-smell",
@@ -32,6 +43,9 @@
   "license": "MIT",
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dependencies": {
     "@babel/parser": "^7.28.0"

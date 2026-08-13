@@ -15,13 +15,26 @@ The smell names and design intent follow Martin Fowler’s *Refactoring: Improvi
 Requires Node 20 or newer.
 
 ```sh
-npm install
-npm link
+npm install --save-dev code-scent
 
-code-scent src
+npx code-scent src
 ```
 
-While developing this repository, the same command can be run without linking:
+With npm 7+, the locally installed binary can also be run through an npm script:
+
+```json
+{
+  "scripts": {
+    "lint:smells": "code-scent src --fail-on error"
+  }
+}
+```
+
+```sh
+npm run lint:smells
+```
+
+While developing this repository, the same command can be run directly:
 
 ```sh
 node ./bin/code-scent.js src
@@ -134,6 +147,19 @@ npm run check
 ```
 
 The tests use Node’s built-in test runner. The only runtime dependency is Babel’s parser.
+
+## Publishing
+
+After signing in to npm and choosing a new version, publish from a clean working tree:
+
+```sh
+npm test
+npm run check
+npm version patch
+npm publish
+```
+
+`npm publish` is configured for public access and runs the same test and check commands through `prepublishOnly`. Verify the exact release contents first with `npm pack --dry-run`.
 
 This project is not affiliated with or endorsed by Martin Fowler or Pearson.
 
